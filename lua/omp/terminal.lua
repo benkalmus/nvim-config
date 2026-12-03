@@ -1,3 +1,5 @@
+local OMP_CMD = { "env", "-u", "TMUX", "omp" }
+
 local M = {}
 
 local state = {}
@@ -92,7 +94,7 @@ function M.open()
 	vim.api.nvim_win_set_cursor(st.win, { st.last_count, 0 })
 
 	if not st.job or st.job <= 0 then
-		local job = vim.fn.jobstart({ "omp" }, {
+		local job = vim.fn.jobstart(OMP_CMD, {
 			term = true,
 			cwd = vim.fn.getcwd(),
 			on_exit = function(_, code)
